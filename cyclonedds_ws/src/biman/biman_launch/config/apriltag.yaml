@@ -1,0 +1,24 @@
+/**:
+    ros__parameters:
+        image_transport: raw    # image format
+        family: 36h11           # tag family name
+        size: 0.20              # outer edge of the tag's black border (not incl. white margin), in meters
+        max_hamming: 0          # maximum allowed hamming distance (corrected bits)
+        qos_profile: sensor_data  # best effort, so it can receive from any publisher
+
+        # see "apriltag.h" 'struct apriltag_detector' for more documentation on these optional parameters
+        detector:
+            threads: 1          # number of threads
+            decimate: 1.0       # decimate resolution for quad detection; images are already 640x360, so don't shrink further
+            blur: 0.0           # sigma of Gaussian blur for quad detection
+            refine: True        # snap to strong gradients
+            sharpening: 0.25    # sharpening of decoded images
+            debug: False        # write additional debugging images to current working directory
+
+        pose_estimation_method: "pnp"   # method for estimating the tag pose
+
+        # optional list of tags, to give specific tags a TF frame name and/or their own size
+        # tag:
+        #     ids: [0, 1]
+        #     frames: [tag_left, tag_right]
+        #     sizes: [0.05, 0.05]

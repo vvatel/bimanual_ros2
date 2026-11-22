@@ -1,4 +1,3 @@
 uint64 time_frame
-uint8[] video720p
-uint8[] video360p
-uint8[] video180p 
+uint32 resolution    # vertical resolution of video720p, always 720
+uint8[] video720p    # one complete H.264 frame (Annex B)
