@@ -1,0 +1,17 @@
+# Build:        docker compose build
+# Shell:        docker compose run --rm biman
+# Background:   docker compose up -d   then   docker compose exec biman bash
+# Other NIC:    DDS_IFACE=enp2s0 docker compose run --rm biman
+services:
+  biman:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: biman:jazzy
+    # DDS discovery needs the host's real interfaces (the robot is on eth1).
+    network_mode: host
+    environment:
+      DDS_IFACE: ${DDS_IFACE:-eth1}
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+    stdin_open: true
+    tty: true
