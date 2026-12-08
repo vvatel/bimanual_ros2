@@ -13,8 +13,7 @@ from tf2_ros import Buffer, TransformListener, TransformException
 from biman_msgs.msg import AngleState
 from unitree_hg.msg import LowState
 
-from manipulation.lowlevel_cmd_node import HEAD_PITCH, HEAD_YAW
-from manipulation.r1_joints import load_joint_limits
+from manipulation.r1_joints import HEAD_PITCH, HEAD_YAW, load_joint_limits
 from manipulation.unitree_crc import NUM_MOTORS
 
 HISTORY_SECONDS = 1.0  # how much head-angle history to keep for matching images

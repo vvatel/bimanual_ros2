@@ -10,34 +10,6 @@ from manipulation.lowlevel_cmd_node import (
     STAND_POSE, ease)
 from manipulation.unitree_crc import NUM_MOTORS
 
-# Motor indices (see r1_joints.MOTOR_JOINTS for the URDF joint names)
-LEFT_HIP_PITCH = 0
-LEFT_HIP_ROLL = 1
-LEFT_HIP_YAW = 2
-LEFT_KNEE = 3
-LEFT_ANKLE_PITCH = 4
-LEFT_ANKLE_ROLL = 5
-RIGHT_HIP_PITCH = 6
-RIGHT_HIP_ROLL = 7
-RIGHT_HIP_YAW = 8
-RIGHT_KNEE = 9
-RIGHT_ANKLE_PITCH = 10
-RIGHT_ANKLE_ROLL = 11
-WAIST_ROLL = 12
-WAIST_YAW = 13
-LEFT_SHOULDER_PITCH = 15
-LEFT_SHOULDER_ROLL = 16
-LEFT_SHOULDER_YAW = 17
-LEFT_ELBOW = 18
-LEFT_WRIST_ROLL = 19
-RIGHT_SHOULDER_PITCH = 22
-RIGHT_SHOULDER_ROLL = 23
-RIGHT_SHOULDER_YAW = 24
-RIGHT_ELBOW = 25
-RIGHT_WRIST_ROLL = 26
-HEAD_PITCH = 29
-HEAD_YAW = 30
-
 
 class JointMove(Node):
     """Run sequences of joint moves from /input_moves on /desired_angles.

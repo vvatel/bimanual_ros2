@@ -6,7 +6,8 @@ from rclpy.executors import ExternalShutdownException
 
 from biman_msgs.msg import AngleState
 
-from manipulation.lowlevel_cmd_node import HEAD_PITCH, STAND_POSE
+from manipulation.lowlevel_cmd_node import STAND_POSE
+from manipulation.r1_joints import HEAD_PITCH
 from manipulation.unitree_crc import NUM_MOTORS
 
 
