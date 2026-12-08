@@ -44,10 +44,10 @@ class ImageTranslatingNode(Node):
         self.decoder_ = av.CodecContext.create("h264", "r")
         self.waiting_for_keyframe_ = True
 
-        # Resolution scale applied to both published topics (0.5 = 1280x720 -> 640x360).
-        # Camera calibration is only valid at the resolution it was done at, so calibrate
-        # and run AprilTag detection with the same value
-        self.scale_ = self.declare_parameter("scale", 0.5).value
+        # Resolution scale applied to both published topics (1.0 = full 1280x720,
+        # 0.5 = 640x360). Camera calibration is only valid at the resolution it was done at,
+        # so calibrate and run AprilTag detection with the same value
+        self.scale_ = self.declare_parameter("scale", 1.0).value
 
         # Max rate (Hz) for the raw image topic; 0 = every frame. Lower this for consumers
         # that only need a few frames/s (e.g. camera_calibration)
@@ -60,7 +60,7 @@ class ImageTranslatingNode(Node):
 
         # Calibration published as camera_info alongside every frame; must match the published
         # resolution (i.e. the scale parameter), otherwise camera_info isn't published.
-        # Defaults to the installed calibration for the scaled height, e.g. calibration_360.yaml
+        # Defaults to the installed calibration for the scaled height, e.g. calibration_720.yaml
         default_calibration = os.path.join(
             get_package_share_directory("image_processing"), "calibration",
             f"calibration_{round(SOURCE_HEIGHT * self.scale_)}.yaml")
