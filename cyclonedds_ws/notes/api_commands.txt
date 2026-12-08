@@ -1,0 +1,7 @@
+motion switcher api
+
+debug mode:
+ros2 topic pub /api/motion_switcher/request unitree_api/msg/Request "{header: {identity: {api_id: 1003}}}"
+
+zero-torque mode
+ros2 topic pub /api/motion_switcher/request unitree_api/msg/Request "{header: {identity: {api_id: 1002}}, parameter: '{\"name\": \"ai\"}'}"
